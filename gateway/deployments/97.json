@@ -1,0 +1,8 @@
+{
+  "chainId": 97,
+  "dollar": "0x67709ce9bc21cf914eca45fdf2b580f74cae36da",
+  "token": "0x2f3c37a22133126709958679e255a38151038fd1",
+  "escrow": "0x79cde8cf57b79dc78f24e1e87c5246ec4d10a8d2",
+  "claimSigner": "0x0b82399901ADa00cD758B358026B8404970fCa54",
+  "deployer": "0x0b82399901ADa00cD758B358026B8404970fCa54"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "tuckdial-contracts",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat build",
+    "test": "hardhat test mocha",
+    "node": "hardhat node --port 8545"
+  },
+  "dependencies": {
+    "@fhevm/solidity": "0.14.9",
+    "@openzeppelin/confidential-contracts": "0.5.3",
+    "@openzeppelin/contracts": "^5.6.1",
+    "@openzeppelin/contracts-upgradeable": "^5.6.1"
+  },
+  "devDependencies": {
+    "@fhevm/hardhat-plugin-v3": "0.14.2",
+    "@fhevm/sdk": "^0.14.9",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^3",
+    "@types/chai": "^5",
+    "@types/mocha": "^10",
+    "@types/node": "^22",
+    "chai": "^5",
+    "hardhat": "^3",
+    "mocha": "^11",
+    "typescript": "^5",
+    "viem": "^2.58.15"
+  },
+  "overrides": {
+    "@openzeppelin/confidential-contracts": { "@fhevm/solidity": "$@fhevm/solidity" }
+  }
+}

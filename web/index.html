@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tuckdial: send money from a basic phone, keep the amount private</title>
+  <meta name="description" content="A dial-up money menu for basic phones. Balances and amounts are encrypted on chain. Try it on a simulated phone.">
+  <meta name="theme-color" content="#2a2122">
+  <meta property="og:title" content="Tuckdial">
+  <meta property="og:description" content="Send money from a basic phone. Keep the amount private.">
+  <meta property="og:image" content="https://tuckdial.vercel.app/og.png">
+  <meta property="og:url" content="https://tuckdial.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip" href="#try">Skip to the phone</a>
+  <main id="top">
+    <section class="hero">
+      <picture>
+        <source media="(max-width: 759px)" srcset="/img/herom.webp" width="1080" height="1900">
+        <img class="scene" src="/img/hero.webp" width="2400" height="1350" alt="A red keypad phone tucked into a stitched cloth pocket, calling *384*000#." fetchpriority="high">
+      </picture>
+      <header class="nav wrap">
+        <a href="#top" class="brand" aria-label="Tuckdial home"><img src="/brand/lockup-on-dark.svg" alt="Tuckdial" width="134" height="32"></a>
+        <nav aria-label="Page"><a href="#see">Who sees what</a></nav>
+      </header>
+      <div class="pitch wrap">
+        <h1>Send money from a basic phone. Keep the amount private.</h1>
+        <p>Dial a code, pick from a menu, enter a PIN. Anyone watching the chain sees that a payment happened, not how much.</p>
+        <a href="#try" class="btn primary">Pick up the phone</a>
+      </div>
+    </section>
+
+    <section id="try" class="stage wrap" aria-labelledby="try-title">
+      <div class="side">
+        <h2 id="try-title">Three phones to try it on</h2>
+        <p class="chain-note" id="chain-note" hidden></p>
+        <div class="phones" id="phones" role="group" aria-label="Choose a phone"></div>
+        <button class="btn" id="fund" type="button">Add 100.00 test dollars</button>
+        <p class="notice" id="notice" role="status" aria-live="polite"></p>
+        <ol class="guide">
+          <li>Call <span class="mono" id="code">*384*000#</span> on Phone A and set a PIN.</li>
+          <li>Add test dollars, then check the balance.</li>
+          <li>Set up Phone B the same way and pay it.</li>
+          <li>Pay Phone C before it has a wallet, then open one on it.</li>
+        </ol>
+      </div>
+
+      <div class="device">
+        <div class="modes" role="group" aria-label="How this phone talks to Tuckdial">
+          <button type="button" data-mode="menu" aria-pressed="true">Menu</button>
+          <button type="button" data-mode="texts" aria-pressed="false">Texts <span class="count" id="unread" hidden></span></button>
+        </div>
+        <div class="handset" id="handset" tabindex="0" role="group" aria-label="Simulated phone. Type digits, Enter to confirm, Escape to hang up.">
+          <div class="ear" aria-hidden="true"></div>
+          <div class="screen">
+            <div class="screen-top"><span id="scr-name"></span><span id="scr-number"></span></div>
+            <button type="button" class="banner" id="banner" hidden>New text. Read it</button>
+            <div class="screen-body" id="scr-body" aria-live="polite"></div>
+            <div class="contacts" id="contacts" hidden></div>
+            <div class="entry" id="scr-entry" hidden><span id="entry-text"></span><i class="caret" aria-hidden="true"></i></div>
+            <form id="sms" hidden autocomplete="off">
+              <div class="templates" id="templates"></div>
+              <label class="sr" for="sms-input">Text message to Tuckdial</label>
+              <input id="sms-input" maxlength="160" placeholder="BAL and your PIN" enterkeyhint="send" autocapitalize="characters" spellcheck="false">
+            </form>
+          </div>
+          <div class="softkeys">
+            <button type="button" class="soft" data-key="back" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11v12H9l-6-6zM12 9.5l5 5M17 9.5l-5 5"/></svg></button>
+            <button type="button" class="soft call" data-key="ok" id="ok">Call</button>
+            <button type="button" class="soft end" data-key="end" aria-label="Hang up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c5-6 13-6 18 0l-3 3-3-2v-3a9 9 0 0 0-6 0v3l-3 2z"/></svg></button>
+          </div>
+          <div class="keypad" id="keypad"></div>
+        </div>
+      </div>
+
+      <div class="views">
+        <section class="view owner" aria-labelledby="owner-title">
+          <h3 id="owner-title">What Phone A's owner sees</h3>
+          <div id="owner"></div>
+        </section>
+        <section class="view public" aria-labelledby="public-title">
+          <h3 id="public-title">What anyone watching the chain sees</h3>
+          <div id="public"></div>
+        </section>
+      </div>
+
+      <div class="blocker" id="blocker" hidden role="alertdialog" aria-labelledby="blocker-title" aria-describedby="blocker-text">
+        <div>
+          <h3 id="blocker-title"></h3>
+          <p id="blocker-text"></p>
+          <button type="button" class="btn primary" id="blocker-action"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="see" class="see wrap" aria-labelledby="see-title">
+      <h2 id="see-title">Who can see what</h2>
+      <div class="who">
+        <div class="tucked">
+          <h3>Tucked away</h3>
+          <p>Encrypted on chain, or never put there.</p>
+          <dl>
+            <div><dt>Your balance</dt><dd>Only your wallet's key can read it, and your PIN unlocks that key.</dd></div>
+            <div><dt>The amount you send</dt><dd>You and the person you pay can read it.</dd></div>
+            <div><dt>Money waiting for a new number</dt><dd>The sender can read it, and the recipient can once it is released.</dd></div>
+            <div><dt>Your phone number</dt><dd>Never on chain, not even hashed. The gateway stores it encrypted.</dd></div>
+          </dl>
+        </div>
+        <div class="open">
+          <h3>Out in the open</h3>
+          <p>Public on chain, for anyone to read.</p>
+          <dl>
+            <div><dt>That you paid someone</dt><dd>Anyone can see both wallet addresses, the time, and which claim a release belongs to.</dd></div>
+            <div><dt>Test dollars added</dt><dd>Wrapping the public test dollar shows its amount.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="gateway">
+        <div>
+          <h3>What the gateway sees</h3>
+          <p>A basic phone cannot encrypt for itself, so a gateway does it. While it handles a command it sees the PIN, the amount and who you are paying. A dishonest or hacked gateway could capture them and spend. You have to trust whoever runs it.</p>
+          <p>The gateway also decides which wallet receives money waiting for a new number. Phone carriers and the messaging provider can read menu and text traffic, PINs included.</p>
+        </div>
+        <div>
+          <h3>What it cannot do with stored data</h3>
+          <p>Wallet keys are stored locked by your PIN and a server secret. A stolen database without that secret cannot unlock a wallet or list customers. Someone holding both could guess PINs.</p>
+          <p>The contracts never give the gateway's own addresses permission to read a balance or a payment.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Testnet software with test money. Not audited. The phones here are simulated, with numbers reserved for fiction.</p>
+    <p>Built with Zama's encryption tools for BNB Smart Chain. Inspired by cellfi, shown at ETHGlobal Taipei 2025.</p>
+  </footer>
+  <noscript><p class="wrap">The phone simulator needs JavaScript.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
