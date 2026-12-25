@@ -16,7 +16,7 @@ Testnet software with test money. Not audited. The phones and texts on the site 
 
 ## The problem
 
-Someone abroad sends stablecoins home to a parent with a keypad phone. Two things get in the way. Crypto wallets expect a smartphone and data. And on a public chain, one payment is enough for a shopkeeper, a neighbour or a thief to look up the wallet and read everything it holds.
+A lot of people keep a phone with buttons as a backup. It still has battery when the smartphone is dead, stolen or offline, it works without data, and it has no app store to install a fake wallet from. For others it is the only phone they have. Two things stop it from holding digital money. Crypto wallets expect a smartphone and data. And on a public chain, one payment is enough for a shopkeeper, a neighbour or a thief to look up the wallet and read everything it holds.
 
 A person with a basic phone has no way to manage that risk. They cannot rotate addresses or use a mixer. The privacy has to be there by default.
 
