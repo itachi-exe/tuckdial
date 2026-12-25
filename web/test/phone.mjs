@@ -1,4 +1,5 @@
 // Shared by the browser tests: opens the site and works the simulated phone like a person would.
+import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
